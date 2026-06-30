@@ -1,0 +1,10 @@
+RewriteEngine On
+
+# 1. Alihkan secara paksa jika user mengetik manual .php ke URL tanpa .php (Browser Redirect)
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# 2. Secara internal, baca URL tanpa .php sebagai file .php (Internal Routing)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*?)/?$ $1.php [NC,L]
